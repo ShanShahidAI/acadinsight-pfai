@@ -1,0 +1,118 @@
+name: Import AcadInsight final project
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-acadinsight.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and extract uploaded package
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path, PurePosixPath
+          from zipfile import ZipFile
+          import os, shutil
+          source = Path('AcadInsight_Final_Master_Project.zip')
+          target = Path(os.environ['RUNNER_TEMP']) / 'acadinsight-final'
+          target.mkdir()
+          with ZipFile(source) as z:
+              assert z.testzip() is None, 'ZIP integrity failure'
+              for entry in z.infolist():
+                  p = PurePosixPath(entry.filename)
+                  assert not p.is_absolute() and '..' not in p.parts
+                  assert p.parts[0] == 'AcadInsight_Final'
+                  if entry.is_dir():
+                      continue
+                  rel = Path(*p.parts[1:])
+                  assert rel.parts and rel.parts[0] in ('Code','Documentations','START_HERE.txt')
+                  assert not any(part == '.git' for part in rel.parts)
+                  out = target / rel
+                  out.parent.mkdir(parents=True, exist_ok=True)
+                  out.write_bytes(z.read(entry))
+          required = [
+              'Code/Layer3/app.py','Code/Layer3/train.py','Code/Layer3/AcadInsight.ipynb',
+              'Code/Layer2/dataset/StudentPerformanceFactors.csv',
+              'Code/Layer2/models/best_classifier.joblib',
+              'Code/Layer2/models/best_regressor.joblib',
+              'Code/Layer2/models/best_clustering.joblib',
+              'Code/README.md','Code/requirements.txt',
+              'Documentations/AcadInsight_Professional_Visual_Presentation.pptx',
+              'Documentations/AcadInsight_Final_Report.pdf',
+              'Documentations/AcadInsight_Project_Proposal.pdf','START_HERE.txt'
+          ]
+          for f in required:
+              assert (target/f).is_file(), f
+          print('Validated files:', sum(p.is_file() for p in target.rglob('*')))
+          # Preserve project files exactly as supplied; make root README clearer.
+          readme = """# AcadInsight — Smart Student Performance Prediction & Academic Analytics System
+          
+          Programming for AI | BS Artificial Intelligence, Semester 3 | Section AI/3-1 | Riphah International University
+          
+          AcadInsight combines academic record management, GPA/CGPA and attendance calculations, machine learning predictions, exploratory data analysis, and a local web interface with 12 modules.
+          
+          ## Project structure
+          
+          - [Code/Layer1](Code/Layer1) — HTML, CSS and JavaScript frontend.
+          - [Code/Layer2](Code/Layer2) — datasets, trained models, prediction records, charts, results and SQLite storage.
+          - [Code/Layer3](Code/Layer3) — Python application, preprocessing, training, prediction engine and Jupyter notebook.
+          - [Documentations](Documentations) — final presentation, report, proposal, technical notes and presentation assets. Historical material is separately labeled in Archive.
+          
+          ## Getting started
+          
+          Run these commands from the repository root in your Python environment:
+          
+          ```bash
+          cd Code
+          python -m pip install -r requirements.txt
+          python Layer3/app.py
+          ```
+          
+          Open http://127.0.0.1:5000. The trained models are included; retraining is not required for normal use.
+          
+          ## Machine learning results
+          
+          | Task | Selected model | Held-out test metric |
+          |---|---|---|
+          | Classification | Logistic Regression | Accuracy 86.07%; macro F1 85.89% |
+          | Regression | Linear Regression | MAE 0.8891; RMSE 2.1830; R² 0.6775 |
+          | Clustering | K-Means (k=2) | Silhouette 0.1201 |
+          
+          Dataset: Student Performance Factors, 6,607 original rows; 6,606 after cleaning. Predictions are estimates; clustering separation is weak. GPA policy is illustrative.
+          
+          ## Documentation
+          
+          - [Final presentation (12 slides)](Documentations/AcadInsight_Professional_Visual_Presentation.pptx)
+          - [Final report (4 pages)](Documentations/AcadInsight_Final_Report.pdf)
+          - [Original proposal](Documentations/AcadInsight_Project_Proposal.pdf)
+          - [Detailed project instructions](Code/README.md)
+          - [Previous test results](Code/TEST_RESULTS.md)
+          
+          ## Team
+          
+          Muhammad Salman (72373), Shan (72387), Shaheryar Khan (72775). Instructor: Musharraf.
+          
+          This is a classroom prototype. The previous build passed eight automated tests; this repository import does not independently repeat those tests. Dataset provenance and redistribution terms should be verified before reuse.
+          """
+          import textwrap
+          (target/'README.md').write_text(textwrap.dedent(readme),encoding='utf-8')
+          if (target/'Code/.gitignore').is_file():
+              shutil.copyfile(target/'Code/.gitignore',target/'.gitignore')
+          PY
+      - name: Replace old project in one commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rm -r --ignore-unmatch -- . ':(exclude).github/workflows/import-acadinsight.yml'
+          cp -a "$RUNNER_TEMP/acadinsight-final/." .
+          git add -A
+          git diff --cached --stat
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish final ML-powered AcadInsight project"
+          git push origin HEAD:main
