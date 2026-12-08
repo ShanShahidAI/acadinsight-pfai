@@ -1,0 +1,343 @@
+{
+  "raw_rows": 6607,
+  "clean_rows": 6606,
+  "columns": 20,
+  "duplicates": 0,
+  "missing": 235,
+  "missing_by_column": {
+    "Hours_Studied": 0,
+    "Attendance": 0,
+    "Parental_Involvement": 0,
+    "Access_to_Resources": 0,
+    "Extracurricular_Activities": 0,
+    "Sleep_Hours": 0,
+    "Previous_Scores": 0,
+    "Motivation_Level": 0,
+    "Internet_Access": 0,
+    "Tutoring_Sessions": 0,
+    "Family_Income": 0,
+    "Teacher_Quality": 78,
+    "School_Type": 0,
+    "Peer_Influence": 0,
+    "Physical_Activity": 0,
+    "Learning_Disabilities": 0,
+    "Parental_Education_Level": 90,
+    "Distance_from_Home": 67,
+    "Gender": 0,
+    "Exam_Score": 0
+  },
+  "removed": 1,
+  "split": {
+    "train": 4624,
+    "validation": 991,
+    "test": 991
+  },
+  "features": [
+    {
+      "name": "Hours_Studied",
+      "label": "Hours Studied",
+      "type": "number",
+      "min": 1,
+      "max": 44,
+      "default": 20,
+      "step": 1
+    },
+    {
+      "name": "Attendance",
+      "label": "Attendance",
+      "type": "number",
+      "min": 60,
+      "max": 100,
+      "default": 80,
+      "step": 1
+    },
+    {
+      "name": "Previous_Scores",
+      "label": "Previous Scores",
+      "type": "number",
+      "min": 50,
+      "max": 100,
+      "default": 75,
+      "step": 1
+    },
+    {
+      "name": "Sleep_Hours",
+      "label": "Sleep Hours",
+      "type": "number",
+      "min": 4,
+      "max": 10,
+      "default": 7,
+      "step": 1
+    },
+    {
+      "name": "Tutoring_Sessions",
+      "label": "Tutoring Sessions",
+      "type": "number",
+      "min": 0,
+      "max": 8,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "name": "Physical_Activity",
+      "label": "Physical Activity",
+      "type": "number",
+      "min": 0,
+      "max": 6,
+      "default": 3,
+      "step": 1
+    },
+    {
+      "name": "Motivation_Level",
+      "label": "Motivation Level",
+      "type": "select",
+      "options": [
+        "High",
+        "Low",
+        "Medium"
+      ],
+      "default": "Medium"
+    },
+    {
+      "name": "Access_to_Resources",
+      "label": "Access to Resources",
+      "type": "select",
+      "options": [
+        "High",
+        "Low",
+        "Medium"
+      ],
+      "default": "Medium"
+    },
+    {
+      "name": "Parental_Involvement",
+      "label": "Parental Involvement",
+      "type": "select",
+      "options": [
+        "High",
+        "Low",
+        "Medium"
+      ],
+      "default": "Medium"
+    },
+    {
+      "name": "Teacher_Quality",
+      "label": "Teacher Quality",
+      "type": "select",
+      "options": [
+        "High",
+        "Low",
+        "Medium"
+      ],
+      "default": "Medium"
+    }
+  ],
+  "all_columns": [
+    "Hours_Studied",
+    "Attendance",
+    "Parental_Involvement",
+    "Access_to_Resources",
+    "Extracurricular_Activities",
+    "Sleep_Hours",
+    "Previous_Scores",
+    "Motivation_Level",
+    "Internet_Access",
+    "Tutoring_Sessions",
+    "Family_Income",
+    "Teacher_Quality",
+    "School_Type",
+    "Peer_Influence",
+    "Physical_Activity",
+    "Learning_Disabilities",
+    "Parental_Education_Level",
+    "Distance_from_Home",
+    "Gender",
+    "Exam_Score"
+  ],
+  "score_mean": 67.23054798667877,
+  "score_min": 55,
+  "score_max": 100,
+  "distribution": {
+    "Needs support": 1452,
+    "Developing": 3530,
+    "Strong": 1624
+  },
+  "correlation": {
+    "Hours_Studied": 0.4465136227898035,
+    "Attendance": 0.582458496222506,
+    "Previous_Scores": 0.17446099222273279,
+    "Sleep_Hours": -0.016193816823556893,
+    "Tutoring_Sessions": 0.15375445202583735,
+    "Physical_Activity": 0.027942950107077463
+  },
+  "preview": [
+    {
+      "Hours_Studied": 23,
+      "Attendance": 84,
+      "Previous_Scores": 73,
+      "Sleep_Hours": 7,
+      "Tutoring_Sessions": 0,
+      "Physical_Activity": 3,
+      "Motivation_Level": "Low",
+      "Access_to_Resources": "High",
+      "Parental_Involvement": "Low",
+      "Teacher_Quality": "Medium",
+      "Exam_Score": 67,
+      "Performance_Category": "Developing"
+    },
+    {
+      "Hours_Studied": 19,
+      "Attendance": 64,
+      "Previous_Scores": 59,
+      "Sleep_Hours": 8,
+      "Tutoring_Sessions": 2,
+      "Physical_Activity": 4,
+      "Motivation_Level": "Low",
+      "Access_to_Resources": "Medium",
+      "Parental_Involvement": "Low",
+      "Teacher_Quality": "Medium",
+      "Exam_Score": 61,
+      "Performance_Category": "Needs support"
+    },
+    {
+      "Hours_Studied": 24,
+      "Attendance": 98,
+      "Previous_Scores": 91,
+      "Sleep_Hours": 7,
+      "Tutoring_Sessions": 2,
+      "Physical_Activity": 4,
+      "Motivation_Level": "Medium",
+      "Access_to_Resources": "Medium",
+      "Parental_Involvement": "Medium",
+      "Teacher_Quality": "Medium",
+      "Exam_Score": 74,
+      "Performance_Category": "Strong"
+    },
+    {
+      "Hours_Studied": 29,
+      "Attendance": 89,
+      "Previous_Scores": 98,
+      "Sleep_Hours": 8,
+      "Tutoring_Sessions": 1,
+      "Physical_Activity": 4,
+      "Motivation_Level": "Medium",
+      "Access_to_Resources": "Medium",
+      "Parental_Involvement": "Low",
+      "Teacher_Quality": "Medium",
+      "Exam_Score": 71,
+      "Performance_Category": "Strong"
+    },
+    {
+      "Hours_Studied": 19,
+      "Attendance": 92,
+      "Previous_Scores": 65,
+      "Sleep_Hours": 6,
+      "Tutoring_Sessions": 3,
+      "Physical_Activity": 4,
+      "Motivation_Level": "Medium",
+      "Access_to_Resources": "Medium",
+      "Parental_Involvement": "Medium",
+      "Teacher_Quality": "High",
+      "Exam_Score": 70,
+      "Performance_Category": "Strong"
+    },
+    {
+      "Hours_Studied": 19,
+      "Attendance": 88,
+      "Previous_Scores": 89,
+      "Sleep_Hours": 8,
+      "Tutoring_Sessions": 3,
+      "Physical_Activity": 3,
+      "Motivation_Level": "Medium",
+      "Access_to_Resources": "Medium",
+      "Parental_Involvement": "Medium",
+      "Teacher_Quality": "Medium",
+      "Exam_Score": 71,
+      "Performance_Category": "Strong"
+    },
+    {
+      "Hours_Studied": 29,
+      "Attendance": 84,
+      "Previous_Scores": 68,
+      "Sleep_Hours": 7,
+      "Tutoring_Sessions": 1,
+      "Physical_Activity": 2,
+      "Motivation_Level": "Low",
+      "Access_to_Resources": "Low",
+      "Parental_Involvement": "Medium",
+      "Teacher_Quality": "Medium",
+      "Exam_Score": 67,
+      "Performance_Category": "Developing"
+    },
+    {
+      "Hours_Studied": 25,
+      "Attendance": 78,
+      "Previous_Scores": 50,
+      "Sleep_Hours": 6,
+      "Tutoring_Sessions": 1,
+      "Physical_Activity": 2,
+      "Motivation_Level": "Medium",
+      "Access_to_Resources": "High",
+      "Parental_Involvement": "Low",
+      "Teacher_Quality": "High",
+      "Exam_Score": 66,
+      "Performance_Category": "Developing"
+    },
+    {
+      "Hours_Studied": 17,
+      "Attendance": 94,
+      "Previous_Scores": 80,
+      "Sleep_Hours": 6,
+      "Tutoring_Sessions": 0,
+      "Physical_Activity": 1,
+      "Motivation_Level": "High",
+      "Access_to_Resources": "High",
+      "Parental_Involvement": "Medium",
+      "Teacher_Quality": "Low",
+      "Exam_Score": 69,
+      "Performance_Category": "Developing"
+    },
+    {
+      "Hours_Studied": 23,
+      "Attendance": 98,
+      "Previous_Scores": 71,
+      "Sleep_Hours": 8,
+      "Tutoring_Sessions": 0,
+      "Physical_Activity": 5,
+      "Motivation_Level": "Medium",
+      "Access_to_Resources": "Medium",
+      "Parental_Involvement": "Medium",
+      "Teacher_Quality": "High",
+      "Exam_Score": 72,
+      "Performance_Category": "Strong"
+    },
+    {
+      "Hours_Studied": 17,
+      "Attendance": 80,
+      "Previous_Scores": 88,
+      "Sleep_Hours": 8,
+      "Tutoring_Sessions": 4,
+      "Physical_Activity": 4,
+      "Motivation_Level": "Medium",
+      "Access_to_Resources": "High",
+      "Parental_Involvement": "Low",
+      "Teacher_Quality": "High",
+      "Exam_Score": 68,
+      "Performance_Category": "Developing"
+    },
+    {
+      "Hours_Studied": 17,
+      "Attendance": 97,
+      "Previous_Scores": 87,
+      "Sleep_Hours": 6,
+      "Tutoring_Sessions": 2,
+      "Physical_Activity": 2,
+      "Motivation_Level": "Low",
+      "Access_to_Resources": "High",
+      "Parental_Involvement": "Medium",
+      "Teacher_Quality": "High",
+      "Exam_Score": 71,
+      "Performance_Category": "Strong"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+ACADINSIGHT — FINAL MASTER PACKAGE
+Riphah International University | BS AI, Semester 3 | PFAI | AI/3-1
+Muhammad Salman (72373) | Shan (72387) | Shaheryar Khan (72775)
+Instructor: Musharraf
+
+CURRENT BUILD
+Code/ is the unchanged latest working ML project from this conversation.
+Documentations/ contains the updated professional 12-slide PPT, final 4-page PDF report, original proposal, technical documentation, realistic slide assets and clearly marked historical documents.
+
+RUN IN VS CODE
+1. Extract this master ZIP completely.
+2. Open the Code folder in VS Code.
+3. Select your existing compatible PFAI Python environment.
+4. In the terminal at Code/, run:
+   python -m pip install -r requirements.txt
+5. Run:
+   python Layer3/app.py
+6. Open http://127.0.0.1:5000 (Ctrl+Click in terminal).
+
+No retraining is required for normal use. The saved models and dataset are included.
+See Code/README.md and Code/TEST_RESULTS.md for full instructions, results and limitations.
+
+CURRENT SUBMISSION FILES
+Documentations/AcadInsight_Professional_Visual_Presentation.pptx
+Documentations/AcadInsight_Final_Report.pdf
+Documentations/AcadInsight_Project_Proposal.pdf (original proposal, not rewritten)
+
+Archive files are historical and should not be confused with the latest version.
+The obsolete non-ML source code and replaced one-million-row dataset are not included.
+This package reorganizes existing artifacts; no source code, models or documentation content was changed, and no fresh runtime tests were performed.

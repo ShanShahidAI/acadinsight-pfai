@@ -1,0 +1,5 @@
+// Lightweight offline charts; no CDN dependencies.
+function bar(label,value,max=100,color='') { const width=Math.min(100,Math.max(0,Number(value)/max*100)); return `<div class="barrow"><div class="barlabel"><span>${esc(label)}</span><b>${fmt(value)}</b></div><div class="bartrack"><div class="barfill ${color}" style="width:${width}%"></div></div></div>`; }
+function metric(label,value,caption='',good=false){return `<div class="metric"><small>${esc(label)}</small><strong class="${good?'good':''}">${esc(value)}</strong><span>${esc(caption)}</span></div>`;}
+function figure(path,title){return `<div class="panel"><h2>${esc(title)}</h2><img class="fig" src="/figures/${path}" alt="${esc(title)}"></div>`;}
+function table(headers,rows){return `<div class="tablewrap"><table><thead><tr>${headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${rows.length?'':'<div class="empty">No records yet.</div>'}`;}

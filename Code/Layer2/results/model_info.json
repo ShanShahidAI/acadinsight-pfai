@@ -1,0 +1,318 @@
+{
+  "seed": 42,
+  "features": [
+    {
+      "name": "Hours_Studied",
+      "label": "Hours Studied",
+      "type": "number",
+      "min": 1,
+      "max": 44,
+      "default": 20,
+      "step": 1
+    },
+    {
+      "name": "Attendance",
+      "label": "Attendance",
+      "type": "number",
+      "min": 60,
+      "max": 100,
+      "default": 80,
+      "step": 1
+    },
+    {
+      "name": "Previous_Scores",
+      "label": "Previous Scores",
+      "type": "number",
+      "min": 50,
+      "max": 100,
+      "default": 75,
+      "step": 1
+    },
+    {
+      "name": "Sleep_Hours",
+      "label": "Sleep Hours",
+      "type": "number",
+      "min": 4,
+      "max": 10,
+      "default": 7,
+      "step": 1
+    },
+    {
+      "name": "Tutoring_Sessions",
+      "label": "Tutoring Sessions",
+      "type": "number",
+      "min": 0,
+      "max": 8,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "name": "Physical_Activity",
+      "label": "Physical Activity",
+      "type": "number",
+      "min": 0,
+      "max": 6,
+      "default": 3,
+      "step": 1
+    },
+    {
+      "name": "Motivation_Level",
+      "label": "Motivation Level",
+      "type": "select",
+      "options": [
+        "High",
+        "Low",
+        "Medium"
+      ],
+      "default": "Medium"
+    },
+    {
+      "name": "Access_to_Resources",
+      "label": "Access to Resources",
+      "type": "select",
+      "options": [
+        "High",
+        "Low",
+        "Medium"
+      ],
+      "default": "Medium"
+    },
+    {
+      "name": "Parental_Involvement",
+      "label": "Parental Involvement",
+      "type": "select",
+      "options": [
+        "High",
+        "Low",
+        "Medium"
+      ],
+      "default": "Medium"
+    },
+    {
+      "name": "Teacher_Quality",
+      "label": "Teacher Quality",
+      "type": "select",
+      "options": [
+        "High",
+        "Low",
+        "Medium"
+      ],
+      "default": "Medium"
+    }
+  ],
+  "labels": [
+    "Needs support",
+    "Developing",
+    "Strong"
+  ],
+  "split": {
+    "train": 4624,
+    "validation": 991,
+    "test": 991
+  },
+  "category_rule": "Needs support <65; Developing 65\u201369; Strong >=70. Dataset bands, not official grades.",
+  "sklearn_version": "1.8.0",
+  "classification": {
+    "winner": "Logistic Regression",
+    "selection_metric": "f1_macro",
+    "validation": [
+      {
+        "model": "Logistic Regression",
+        "accuracy": 0.8415741675075681,
+        "f1_macro": 0.8403426866620718,
+        "precision_macro": 0.8248258538208293,
+        "recall_macro": 0.8646138874823576,
+        "train_f1_macro": 0.849126518392466,
+        "seconds": 0.03
+      },
+      {
+        "model": "Decision Tree",
+        "accuracy": 0.6992936427850656,
+        "f1_macro": 0.7037927359949304,
+        "precision_macro": 0.6908719478091648,
+        "recall_macro": 0.7427368727505964,
+        "train_f1_macro": 0.7494068041626399,
+        "seconds": 0.026
+      },
+      {
+        "model": "Random Forest",
+        "accuracy": 0.8123107971745711,
+        "f1_macro": 0.809418425387598,
+        "precision_macro": 0.799174119978573,
+        "recall_macro": 0.8233670834516763,
+        "train_f1_macro": 0.903141889983713,
+        "seconds": 0.236
+      }
+    ],
+    "validation_baseline": {
+      "accuracy": 0.5338042381432896,
+      "f1_macro": 0.23201754385964912,
+      "precision_macro": 0.1779347460477632,
+      "recall_macro": 0.3333333333333333
+    },
+    "test": {
+      "accuracy": 0.8607467204843592,
+      "f1_macro": 0.8589401148964203,
+      "precision_macro": 0.8448659430866261,
+      "recall_macro": 0.8789070133610104
+    },
+    "test_baseline": {
+      "accuracy": 0.5348133198789102,
+      "f1_macro": 0.23230330922638617,
+      "precision_macro": 0.1782711066263034,
+      "recall_macro": 0.3333333333333333
+    },
+    "confusion_matrix": [
+      [
+        203,
+        15,
+        0
+      ],
+      [
+        45,
+        435,
+        50
+      ],
+      [
+        4,
+        24,
+        215
+      ]
+    ],
+    "report": {
+      "Needs support": {
+        "precision": 0.8055555555555556,
+        "recall": 0.9311926605504587,
+        "f1-score": 0.8638297872340426,
+        "support": 218.0
+      },
+      "Developing": {
+        "precision": 0.9177215189873418,
+        "recall": 0.8207547169811321,
+        "f1-score": 0.8665338645418327,
+        "support": 530.0
+      },
+      "Strong": {
+        "precision": 0.8113207547169812,
+        "recall": 0.8847736625514403,
+        "f1-score": 0.8464566929133859,
+        "support": 243.0
+      },
+      "accuracy": 0.8607467204843592,
+      "macro avg": {
+        "precision": 0.8448659430866261,
+        "recall": 0.8789070133610104,
+        "f1-score": 0.8589401148964203,
+        "support": 991.0
+      },
+      "weighted avg": {
+        "precision": 0.8669570732296961,
+        "recall": 0.8607467204843592,
+        "f1-score": 0.8610159618588752,
+        "support": 991.0
+      }
+    }
+  },
+  "regression": {
+    "winner": "Linear Regression",
+    "selection_metric": "rmse",
+    "validation": [
+      {
+        "model": "Linear Regression",
+        "mae": 0.9726320138170961,
+        "rmse": 2.548448256365172,
+        "r2": 0.6121547569198549,
+        "train_rmse": 2.1007057694925213,
+        "seconds": 0.017
+      },
+      {
+        "model": "Decision Tree",
+        "mae": 1.6433815808156604,
+        "rmse": 2.94088986352179,
+        "r2": 0.4835071070707361,
+        "train_rmse": 2.4025863935065486,
+        "seconds": 0.02
+      },
+      {
+        "model": "Random Forest",
+        "mae": 1.203234876873716,
+        "rmse": 2.667488447116336,
+        "r2": 0.5750753520023111,
+        "train_rmse": 1.8150152902609682,
+        "seconds": 0.477
+      }
+    ],
+    "validation_baseline": {
+      "mae": 2.8636988955967024,
+      "rmse": 4.092251683169881,
+      "r2": -7.253630965253777e-05
+    },
+    "test": {
+      "mae": 0.8890513141564694,
+      "rmse": 2.1829676839336436,
+      "r2": 0.6775462508338412
+    },
+    "test_baseline": {
+      "mae": 2.832417361792465,
+      "rmse": 3.8446602227479287,
+      "r2": -0.00020436743164320426
+    }
+  },
+  "clustering": {
+    "winner": "K-Means (k=2)",
+    "k": 2,
+    "validation": [
+      {
+        "k": 2,
+        "silhouette": 0.12380163744743375,
+        "inertia": 24232.8562738356
+      },
+      {
+        "k": 3,
+        "silhouette": 0.1120969413406006,
+        "inertia": 22038.581759886423
+      },
+      {
+        "k": 4,
+        "silhouette": 0.11408105068350076,
+        "inertia": 20277.296483106322
+      },
+      {
+        "k": 5,
+        "silhouette": 0.11461407750933608,
+        "inertia": 18870.44285226763
+      }
+    ],
+    "test_silhouette": 0.12010671443975032,
+    "profiles": [
+      {
+        "cluster": 0,
+        "Hours_Studied": 20.29,
+        "Attendance": 78.63,
+        "Previous_Scores": 87.24,
+        "Sleep_Hours": 6.93,
+        "Tutoring_Sessions": 1.41,
+        "Physical_Activity": 2.89,
+        "count": 3322
+      },
+      {
+        "cluster": 1,
+        "Hours_Studied": 19.65,
+        "Attendance": 81.33,
+        "Previous_Scores": 62.76,
+        "Sleep_Hours": 7.13,
+        "Tutoring_Sessions": 1.58,
+        "Physical_Activity": 3.04,
+        "count": 3284
+      }
+    ],
+    "features": [
+      "Hours_Studied",
+      "Attendance",
+      "Previous_Scores",
+      "Sleep_Hours",
+      "Tutoring_Sessions",
+      "Physical_Activity"
+    ]
+  }
+}

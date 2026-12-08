@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.vscode/
+Layer2/database/*.db-journal
+Layer2/database/*.db-wal
+Layer2/database/*.db-shm

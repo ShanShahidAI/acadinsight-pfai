@@ -1,16 +1,8 @@
-# Python environments and generated artifacts
-.venv/
-venv/
 __pycache__/
-*.py[cod]
-.pytest_cache/
-.mypy_cache/
+*.pyc
 .ipynb_checkpoints/
-.ruff_cache/
-.env
-.env.*
-!.env.example
+.venv/
 .vscode/
-.idea/
-.DS_Store
-Thumbs.db
+Layer2/database/*.db-journal
+Layer2/database/*.db-wal
+Layer2/database/*.db-shm

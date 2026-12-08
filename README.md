@@ -1,48 +1,48 @@
-# AcadInsight — Smart Student Performance Analyzer
+# AcadInsight — Smart Student Performance Prediction & Academic Analytics System
 
-**Programming for AI semester project (2026)**  
-**BS Artificial Intelligence | AI/3-1 | Riphah International University**
+Programming for AI | BS Artificial Intelligence, Semester 3 | Section AI/3-1 | Riphah International University
 
-AcadInsight is the full Python + HTML/CSS/JavaScript coursework project included in the supplied ZIP. The application supports academic record entry, assessment and attendance analysis, example GPA/CGPA calculations, local visualization and rule-based improvement guidance.
-
-> **Academic prototype:** Demo data and grading policies are illustrative. Results are not official university records. Test and demo evidence in the archive is historical; this packaging process did not independently certify the application.
+AcadInsight combines academic record management, GPA/CGPA and attendance calculations, machine learning predictions, exploratory data analysis, and a local web interface with 12 modules.
 
 ## Project structure
 
-```text
-Code/
-  acadinsight/            # analysis, data models, charts, storage, demo config
-  static/                 # HTML/CSS/JavaScript frontend
-  data/                   # demonstrative sample records, configuration
-  tests/                  # project test source
-  app.py                  # local Python app/server entry point
-  requirements.txt
-  README.md               # detailed instructions and features
-  TEST_RESULTS.md         # supplied test notes
-Documents/
-  AcadInsight_Project_Proposal.*
-  AcadInsight_Final_Project_Report.*
-  AcadInsight_Viva_and_Demo_Guide.*
-Presentation/
-  AcadInsight_PFAI_Presentation.pptx
-README_START_HERE.txt
-```
+- [Code/Layer1](Code/Layer1) — HTML, CSS and JavaScript frontend.
+- [Code/Layer2](Code/Layer2) — datasets, trained models, prediction records, charts, results and SQLite storage.
+- [Code/Layer3](Code/Layer3) — Python application, preprocessing, training, prediction engine and Jupyter notebook.
+- [Documentations](Documentations) — final presentation, report, proposal, technical notes and presentation assets. Historical material is separately labeled in Archive.
 
-## Run locally
+## Getting started
 
-In a terminal:
+Run these commands from the repository root in your Python environment:
 
-```powershell
+```bash
 cd Code
-py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe app.py
+python -m pip install -r requirements.txt
+python Layer3/app.py
 ```
 
-Open `http://127.0.0.1:8765` (as documented in the project's detailed README). The browser frontend requires the Python server; opening the HTML file directly is not sufficient.
+Open http://127.0.0.1:5000. The trained models are included; retraining is not required for normal use.
 
-## Documents
+## Machine learning results
 
-Read `Code/README.md` for instructions, data caveats and feature details; `Documents/` contains the supplied proposal, report and viva materials. No original project files were removed or rewritten in this packaging step.
+| Task | Selected model | Held-out test metric |
+|---|---|---|
+| Classification | Logistic Regression | Accuracy 86.07%; macro F1 85.89% |
+| Regression | Linear Regression | MAE 0.8891; RMSE 2.1830; R² 0.6775 |
+| Clustering | K-Means (k=2) | Silhouette 0.1201 |
 
-**Status:** Original source and deliverables packaged; no new functional testing claimed.
+Dataset: Student Performance Factors, 6,607 original rows; 6,606 after cleaning. Predictions are estimates; clustering separation is weak. GPA policy is illustrative.
+
+## Documentation
+
+- [Final presentation (12 slides)](Documentations/AcadInsight_Professional_Visual_Presentation.pptx)
+- [Final report (4 pages)](Documentations/AcadInsight_Final_Report.pdf)
+- [Original proposal](Documentations/AcadInsight_Project_Proposal.pdf)
+- [Detailed project instructions](Code/README.md)
+- [Previous test results](Code/TEST_RESULTS.md)
+
+## Team
+
+Muhammad Salman (72373), Shan (72387), Shaheryar Khan (72775). Instructor: Musharraf.
+
+This is a classroom prototype. The previous build passed eight automated tests; this repository import does not independently repeat those tests. Dataset provenance and redistribution terms should be verified before reuse.
